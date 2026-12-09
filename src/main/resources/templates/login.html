@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ログイン | 食材管理</title>
+  <style>
+    /* このページだけの見た目（アプリのパステル配色に合わせている） */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #F8F5EF;
+      color: #2B2A33;
+      font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      line-height: 1.8;
+    }
+    .login {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border: 1px solid #E6DFD3;
+      border-radius: 24px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    .sub { margin: 0; font-size: 14px; color: #5B5763; }
+    label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px; }
+    input {
+      font: inherit;
+      font-weight: 400;
+      padding: 12px 14px;
+      border: 1.5px solid #D9D0C2;
+      border-radius: 14px;
+    }
+    input:focus { outline: 3px solid #A9C9D8; outline-offset: 1px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-login { background: #A9C9D8; color: #1F2A30; }
+    .btn-back { background: transparent; color: #5B5763; border: 1.5px solid #D9D0C2; }
+    .msg { margin: 0; padding: 10px 14px; border-radius: 12px; font-size: 14px; }
+    .msg-error { background: #F6E3EA; color: #7A3E55; }
+    .msg-info { background: #E3F1EC; color: #3D5F54; }
+  </style>
+</head>
+<body>
+  <main class="login">
+    <h1>ログイン</h1>
+    <p class="sub">記録と編集は管理者だけができる。在庫を見るだけなら、ログインは要らない。</p>
+
+    <p class="msg msg-error" th:if="${param.error}">ユーザー名かパスワードが違う。</p>
+    <p class="msg msg-info" th:if="${param.logout}">ログアウトした。</p>
+
+    <!-- th:action にすると、CSRF対策の合言葉が自動で入る -->
+    <form th:action="@{/login}" method="post" style="display:flex;flex-direction:column;gap:18px">
+      <label>ユーザー名
+        <input type="text" name="username" autocomplete="username" required autofocus>
+      </label>
+      <label>パスワード
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn btn-login">ログイン</button>
+    </form>
+
+    <a class="btn btn-back" th:href="@{/}">← 在庫確認に戻る</a>
+  </main>
+</body>
+</html>
