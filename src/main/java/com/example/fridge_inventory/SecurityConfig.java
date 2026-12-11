@@ -28,7 +28,7 @@ public class SecurityConfig {
                         "/css/**", "/js/**", "/images/**", "/favicon.ico").permitAll()
                 // それ以外（買った・使った・記録の編集）はログインが必要
                 .anyRequest().authenticated())
-            .formLogin(Customizer.withDefaults())
+            .formLogin(form -> form.loginPage("/login").permitAll())
             .logout(Customizer.withDefaults());
         return http.build();
     }
